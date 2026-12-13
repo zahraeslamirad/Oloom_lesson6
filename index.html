@@ -1,0 +1,880 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>کاوشگران آب: زندگی ما و آب</title>
+<meta name="claude:search" content="بازی آموزشی فارسی برای علوم سوم دبستان، درس ششم زندگی ما و آب. دانش‌آموز اسمش را انتخاب می‌کند و در پنج مرحله با سؤال صحیح یا غلط، چیدن مسیر آب تا شیر خانه، جاهای خالی، تصویر و سؤال چهارگزینه‌ای ستاره و سکه می‌گیرد. شبیه یک مسابقه‌ی کودکانه با شخصیت قطره.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@500;700;800&display=swap">
+<style>
+/* Layout: one screen at a time (names, winding level path, simulator, order game, heat/cold sort, tap-the-picture, expert quiz, result). Mint-aqua ground with a dot pattern, white soft-shadow cards, coral 3D buttons; mascot "قطره". The scene is driven by CSS variables (--h heat, --v vapor, --c cloud, --g gray, --r rain, --f flow). */
+:root{
+  --bg:#DCD0FF; --dot:#C9B8FF; --card:#FFFFFF; --ink:#0F3B47; --muted:#5B5688; --line:#BBAAF0; --outline:#0F3B47;
+  --primary:#FF7A59; --primary-d:#D2512F; --aqua:#27BDD0; --aqua-d:#128A9B; --sun:#FFC83D; --sun-d:#D49A0A;
+  --ok:#3CCB7F; --ok-bg:#D2F6E2; --bad:#FF6B6B; --bad-bg:#FFDAD6; --soft:#EFE9FF; --locked:#D3CBEA;
+  --c1:#FFC83D; --c2:#7FDCE8; --c3:#FF9E80; --c4:#B7A4FF; --c5:#7BE3A5;
+  --sky:#CDEEFF; --sea:#3FA9F5; --sea2:#8AD3FF; --grass:#7ED47E; --mtn:#9AA9C9; --snow:#FFFFFF;
+  --shadow:0 8px 22px rgba(15,59,71,.12);
+  --font-display:'Lalezar','Vazirmatn',Tahoma,sans-serif;
+  --font-body:'Vazirmatn',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#241A4D; --dot:#2E2360; --card:#33286B; --ink:#EAF8FA; --muted:#BDB3E6; --line:#5547A0; --outline:#031A22;
+    --primary:#FF8F70; --primary-d:#C2492B; --aqua:#2FC3D6; --aqua-d:#0C7384; --soft:#3D3178; --locked:#4A3F8A;
+    --ok-bg:#145B3C; --bad-bg:#6A2A2D; --shadow:0 8px 22px rgba(0,0,0,.35);
+    --sky:#2A5B9C; --sea:#2B86D6; --sea2:#5DB5F0; --grass:#4FAE63; --mtn:#6F82AE;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#241A4D; --dot:#2E2360; --card:#33286B; --ink:#EAF8FA; --muted:#BDB3E6; --line:#5547A0; --outline:#031A22;
+  --primary:#FF8F70; --primary-d:#C2492B; --aqua:#2FC3D6; --aqua-d:#0C7384; --soft:#3D3178; --locked:#4A3F8A;
+  --ok-bg:#145B3C; --bad-bg:#6A2A2D; --shadow:0 8px 22px rgba(0,0,0,.35);
+  --sky:#2A5B9C; --sea:#2B86D6; --sea2:#5DB5F0; --grass:#4FAE63; --mtn:#6F82AE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 2.5px,transparent 3px); background-size:28px 28px;
+  color:var(--ink);
+  font-family:var(--font-body); font-size:17px; line-height:1.7; direction:rtl; font-weight:500;
+  padding-block:12px 0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:580px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:4px solid var(--aqua-d);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.title{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,13vw,3.8rem);line-height:1.2;color:var(--ink);text-wrap:balance}
+.title .hl{color:var(--primary-d);position:relative;white-space:nowrap}
+.h2{font-family:var(--font-display);font-weight:400;font-size:1.65rem;line-height:1.4}
+.sub{color:var(--muted);font-weight:700}
+
+/* mascot */
+.mrow{display:flex;align-items:center;gap:14px;margin-top:8px}
+.mascot{flex:none;width:84px;height:104px;overflow:visible}
+.mascot.big{width:116px;height:144px}
+.mascot .body{fill:var(--sea);stroke:var(--outline);stroke-width:4;stroke-linejoin:round}
+.mascot .shine{fill:#fff;opacity:.6}
+.mascot .cheek{fill:#FF8FB1;opacity:.9}
+.mascot .eye{fill:#0F3B47}
+.mascot .line{fill:none;stroke:#0F3B47;stroke-width:4;stroke-linecap:round}
+.mascot .mouth-open{fill:#7A1F3D;stroke:#0F3B47;stroke-width:3}
+.mascot .tongue{fill:#FF8FB1}
+.mascot .eyes-happy,.mascot .m-happy,.mascot .m-oops{display:none}
+.mascot[data-m="happy"] .eyes-open,.mascot[data-m="happy"] .m-idle,.mascot[data-m="oops"] .m-idle{display:none}
+.mascot[data-m="happy"] .eyes-happy,.mascot[data-m="happy"] .m-happy,.mascot[data-m="oops"] .m-oops{display:inline}
+.bubble{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:10px 14px;font-weight:800;box-shadow:var(--shadow);flex:1;min-width:0}
+.bubble::before{content:"";position:absolute;inset-inline-start:-9px;top:50%;width:15px;height:15px;background:var(--card);border-inline-start:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+@media (prefers-reduced-motion:no-preference){
+  .mascot{animation:bob 3s ease-in-out infinite}
+  .mascot[data-m="happy"]{animation:hop .6s ease-out 1}
+  .mascot[data-m="oops"]{animation:wobble .5s ease-in-out 1}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  @keyframes hop{30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+  @keyframes wobble{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+}
+
+/* generic */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:0 12px;font-weight:800;font-size:.95rem}
+.chip svg{width:20px;height:20px;flex:none}
+.card{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow);margin-top:16px}
+.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:1.15rem;min-height:58px;border-radius:18px;border:0;border-bottom:6px solid var(--primary-d);padding:0 20px;cursor:pointer;color:#0F3B47;background:var(--primary)}
+.btn:active:not(:disabled){transform:translateY(4px);border-bottom-width:2px}
+.btn:disabled{background:var(--locked);border-bottom-color:color-mix(in srgb,var(--locked) 70%,#000);cursor:not-allowed;color:var(--muted)}
+.btn.alt{background:var(--card);border:2px solid var(--line);border-bottom:6px solid var(--line);color:var(--ink)}
+.btn.sky{background:var(--aqua);border-bottom-color:var(--aqua-d)}
+.btn.sun{background:var(--sun);border-bottom-color:var(--sun-d)}
+.btns{display:grid;gap:12px}
+.dock{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 78%,transparent);margin-top:16px;padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.search{width:100%;font:inherit;font-weight:700;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px;margin-top:12px}
+.back{font:inherit;font-weight:800;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lvname{font-family:var(--font-display);font-size:1.35rem;line-height:1.3;min-width:0}
+
+/* hero (name screen) */
+.hero{border:2px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-top:12px;background:var(--sky)}
+.hero .scene{display:block;width:100%;height:auto}
+
+/* names */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:14px}
+.name{font:inherit;font-weight:800;line-height:1.5;min-height:58px;padding:8px 10px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:var(--soft);color:var(--ink);cursor:pointer;text-align:center}
+.name[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua-d);color:#0F3B47}
+.name[aria-pressed="true"]::after{content:" ✓"}
+.none{margin-top:14px;color:var(--muted);font-weight:700}
+
+/* level path */
+.path{position:relative;display:grid;margin-top:14px}
+.path::before{content:"";position:absolute;inset-block:40px;left:50%;border-inline-start:5px dotted var(--line);transform:translateX(-50%)}
+.node{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;padding:12px 4%;font:inherit;text-align:start;border:0;background:none;color:var(--ink);cursor:pointer}
+.node:nth-child(even){flex-direction:row-reverse}
+.node .dot{flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:2.1rem;color:#0F3B47;border:4px solid var(--card);box-shadow:0 6px 0 rgba(15,59,71,.28)}
+.node .tx{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;box-shadow:var(--shadow)}
+.node .lt{font-family:var(--font-display);font-size:1.35rem;line-height:1.35;display:block}
+.node .ls{font-weight:700;font-size:.9rem;line-height:1.5;color:var(--muted);display:block}
+.node .stars{display:flex;gap:2px;margin-top:2px}
+.node .stars svg{width:24px;height:24px}
+.node:active:not(:disabled) .dot{transform:translateY(4px);box-shadow:0 2px 0 rgba(15,59,71,.28)}
+.node:disabled{cursor:not-allowed}
+.node:disabled .dot{background:var(--locked)!important;color:var(--muted)}
+.node:disabled .tx{opacity:.75}
+.node .lock{width:34px;height:34px}
+.star{stroke:var(--outline);stroke-width:3;stroke-linejoin:round}
+.star.on{fill:#FFC107}
+.star.off{fill:var(--locked)}
+
+/* scene */
+.scenebox{position:relative;border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-top:14px;background:var(--sky);display:flex;align-items:stretch}
+.scene{display:block;width:100%;height:auto;--h:0;--v:0;--c:0;--g:0;--r:0;--f:0}
+.scenebox .scene{flex:1;min-width:0}
+.scene text{font-family:var(--font-body);font-weight:800;font-size:13px;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.scene.nolabels text{display:none}
+.sky{fill:var(--sky)}
+.sunglow{fill:#FFE98A;opacity:calc(.12 + var(--h)*.55);transform-box:fill-box;transform-origin:center;transform:scale(calc(.8 + var(--h)*.45))}
+.rays line{stroke:#FFB300;stroke-width:4;stroke-linecap:round}
+.rays{opacity:calc(.5 + var(--h)*.5)}
+.sunc{fill:#FFD23F;stroke:var(--outline);stroke-width:3}
+.sun .f{fill:#0F3B47;stroke:#0F3B47;stroke-width:2.5;stroke-linecap:round}
+.mtn{fill:var(--mtn);stroke:var(--outline);stroke-width:3;stroke-linejoin:round}
+.snowcap{fill:var(--snow);stroke:var(--outline);stroke-width:2.5;stroke-linejoin:round}
+.grass{fill:var(--grass);stroke:var(--outline);stroke-width:3}
+.sea{fill:var(--sea);stroke:var(--outline);stroke-width:3}
+.wave{fill:none;stroke:var(--sea2);stroke-width:3;stroke-linecap:round}
+.river{fill:none;stroke:var(--sea2);stroke-width:7;stroke-linecap:round;stroke-dasharray:10 8;opacity:calc(.35 + var(--f)*.65)}
+.trunk{fill:#B07A4A;stroke:var(--outline);stroke-width:2.5}
+.leaf{fill:#3FAE5A;stroke:var(--outline);stroke-width:3}
+.vap{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:3 12;opacity:var(--v)}
+.cloudg{transform-box:fill-box;transform-origin:center;transform:scale(calc(.35 + var(--c)*.8));opacity:var(--c)}
+.cloud{stroke:var(--outline);stroke-width:3;stroke-linejoin:round}
+.cloud.light{fill:#fff}
+.cloud.dark{fill:#7C89A8;opacity:var(--g)}
+.rain line{stroke:#2C8BE8;stroke-width:4;stroke-linecap:round;opacity:var(--r)}
+.sunheat{fill:none;stroke:#FF7043;stroke-width:3;stroke-linecap:round;opacity:calc(var(--h)*var(--h))}
+.hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer;pointer-events:all}
+.hs.line{fill:none;stroke-width:28;pointer-events:stroke}
+.hs:hover,.hs:focus{fill:rgba(255,255,255,.35);outline:none}
+.hs.line:hover,.hs.line:focus{fill:none;stroke:rgba(255,255,255,.4)}
+.hs.good{fill:rgba(60,203,127,.55);stroke:#1B8F55}
+.hs.line.good{fill:none;stroke:rgba(60,203,127,.65)}
+.hs.miss{fill:rgba(255,107,107,.5);stroke:#C23B3B}
+@media (prefers-reduced-motion:no-preference){
+  .rays{animation:spin 14s linear infinite;transform-origin:335px 52px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .vap{animation:rise 1.6s linear infinite}
+  .vap:nth-of-type(2n){animation-duration:2.1s}
+  @keyframes rise{to{stroke-dashoffset:-30}}
+  .river{animation:flow 1s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-18}}
+  .rain line{animation:fall .7s linear infinite}
+  .rain line:nth-child(2n){animation-duration:.9s;animation-delay:-.3s}
+  .rain line:nth-child(3n){animation-delay:-.5s}
+  @keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(100px)}}
+  .wave{animation:wav 3s ease-in-out infinite alternate}
+  @keyframes wav{to{transform:translateX(10px)}}
+}
+
+/* thermometer */
+.thermo{flex:none;width:64px;padding:10px 0;background:var(--card);border-inline-end:2px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
+.tube{position:relative;flex:1;min-height:120px;width:20px;background:#fff;border:3px solid var(--outline);border-radius:12px 12px 0 0;overflow:hidden}
+.tube i{position:absolute;inset-inline:0;bottom:0;display:block;background:#E53935;border-radius:6px 6px 0 0;transition:height .15s linear,background .15s linear}
+.bulb{width:34px;height:34px;border-radius:50%;border:3px solid var(--outline);background:#E53935;margin-top:-6px;transition:background .15s linear;flex:none}
+.deg{background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:0 6px;font-weight:800;font-size:.95rem;line-height:1.5;flex:none}
+
+/* sim panel */
+.stagepill{display:inline-block;background:var(--sun);color:#0F3B47;border-radius:14px;padding:0 14px;font-family:var(--font-display);font-size:1.35rem;line-height:1.5;border-bottom:4px solid var(--sun-d)}
+.steps{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.steps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.steps i.cur{background:var(--sun);border-color:var(--sun-d);transform:scale(1.15)}
+.steps i.done{background:var(--ok);border-color:var(--ok)}
+.simtxt{margin-top:10px;font-weight:700;line-height:1.9}
+.slidebox{margin-top:14px}
+.slidebox label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.rangewrap{direction:ltr}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:12px;border:3px solid var(--outline);background:linear-gradient(90deg,#6EC6FF,#FFD23F,#FF7043)}
+input[type=range].cold::-webkit-slider-runnable-track{background:linear-gradient(90deg,#FFE0B2,#6EC6FF,#B9E4FF)}
+input[type=range]::-moz-range-track{height:12px;border-radius:12px;border:3px solid var(--outline);background:linear-gradient(90deg,#6EC6FF,#FFD23F,#FF7043)}
+input[type=range].cold::-moz-range-track{background:linear-gradient(90deg,#FFE0B2,#6EC6FF,#B9E4FF)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:var(--card);border:4px solid var(--outline);margin-top:-12px;box-shadow:0 3px 0 var(--outline)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--card);border:4px solid var(--outline)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.9rem}
+
+/* order game */
+.slots{display:grid;gap:8px;margin-top:12px}
+.slot{display:flex;align-items:center;gap:10px;min-height:54px;border:2px dashed var(--line);border-radius:16px;padding:6px 10px;background:transparent;color:var(--muted);font-weight:800;font-size:.95rem}
+.slot.fill{border:2px solid var(--ok);background:var(--ok-bg);color:var(--ink)}
+.slot .bn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-display);font-size:1.15rem;color:var(--ink)}
+.slot .st{min-width:0;line-height:1.55}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-weight:800;border:2px solid var(--line);border-bottom-width:6px;border-radius:18px;padding:8px 8px 10px;color:var(--ink);background:var(--card);cursor:pointer;text-align:center;line-height:1.55;font-size:.97rem}
+.pc svg{width:54px;height:54px}
+.pc:active:not(:disabled){transform:translateY(4px);border-bottom-width:2px}
+.pc:disabled{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){.pc.shake{animation:wobble .4s}}
+.combo{display:inline-block;background:var(--sun);color:#0F3B47;border-radius:12px;padding:0 12px;font-weight:800;border-bottom:3px solid var(--sun-d)}
+
+/* quiz */
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.dots i.cur{background:var(--sun);border-color:var(--sun-d);transform:scale(1.15)}
+.dots i.r{background:var(--ok);border-color:var(--ok)}
+.dots i.w{background:var(--bad);border-color:var(--bad)}
+.qno{font-weight:800;color:var(--muted);font-size:.95rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qrow{display:flex;gap:12px;align-items:center;margin-top:4px}
+.qic{flex:none;width:64px;height:64px;border-radius:18px;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center}
+.qic svg{width:46px;height:46px}
+.q{font-family:var(--font-display);font-weight:400;font-size:1.5rem;line-height:1.55;text-wrap:balance;min-width:0}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;font:inherit;font-weight:800;font-size:1.05rem;line-height:1.55;text-align:start;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:8px 14px;color:var(--ink);background:var(--card);cursor:pointer}
+.opt:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.opt:disabled{cursor:default}
+.opt .bd{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.sortopts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sopt{display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-weight:800;font-size:1.2rem;border:2px solid var(--line);border-bottom-width:6px;border-radius:20px;padding:12px 8px;color:var(--ink);background:var(--card);cursor:pointer}
+.sopt svg{width:64px;height:64px}
+.sopt.hot{background:color-mix(in srgb,#FFB38A 35%,var(--card))}
+.sopt.cool{background:color-mix(in srgb,#8FD6FF 35%,var(--card))}
+.sopt:active:not(:disabled){transform:translateY(4px);border-bottom-width:2px}
+.sopt:disabled{cursor:default}
+.sopt.right{background:var(--ok-bg);border-color:var(--ok)}
+.sopt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.sopt.dim{opacity:.5}
+.fb{border-radius:18px;padding:10px 14px;color:var(--ink);font-weight:700;margin-bottom:12px;line-height:1.7;border:2px solid}
+.fb b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.3rem}
+.fb.right{background:var(--ok-bg);border-color:var(--ok)}
+.fb.wrong{background:var(--bad-bg);border-color:var(--bad)}
+
+/* result */
+.center{text-align:center}
+.big-stars{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.big-stars svg{width:78px;height:78px}
+@media (prefers-reduced-motion:no-preference){
+  .big-stars svg{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .big-stars svg:nth-child(2){animation-delay:.25s}
+  .big-stars svg:nth-child(3){animation-delay:.5s}
+  @keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+}
+.score-line{font-weight:800;margin-top:6px}
+.rows{display:grid;gap:10px;margin-top:14px}
+.rows .r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.rows .stars{display:flex;gap:2px}
+.rows svg{width:26px;height:26px}
+.trophy{width:150px;height:160px;display:block;margin:6px auto 0}
+.copybox{width:100%;margin-top:10px;font:inherit;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:10px;min-height:76px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:32%;inset-inline-start:50%;width:11px;height:15px;border-radius:3px;animation:burst 1.5s ease-out forwards}
+@keyframes burst{
+  40%{transform:translate(calc(var(--dx)*.6),-120px) rotate(calc(var(--r)*.5))}
+  100%{transform:translate(var(--dx),220px) rotate(var(--r));opacity:0}
+}
+</style>
+
+<div class="wrap" id="app" dir="rtl" lang="fa"></div>
+<div class="confetti" id="conf" aria-hidden="true"></div>
+<p dir="rtl" lang="fa" style="text-align:center;font-size:11px;line-height:1.6;color:var(--muted);margin:18px 0 0;padding:0 16px 110px;font-weight:500">آموزگار: زهرا اسلامی راد</p>
+
+<script>
+(function(){
+"use strict";
+
+var NAMES=[
+"ابوالفضل آریان",
+"لیانا حسینی",
+"کیارش دبستانی",
+"ابوالفضل فکور",
+"آرمان نیک بخت",
+"محمد زاده دل",
+"آرمین نیک بخت",
+"امیر علی صفری",
+"محمد کیان موسوی زاده",
+"حنانه نوری",
+"سامیه عرب",
+"محمد حسین اسحاقی"
+];
+
+var app=document.getElementById("app");
+function fa(n){return Number(n).toLocaleString("fa-IR");}
+function norm(s){return s.replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\s+/g,"");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---------- آیکون‌ها ---------- */
+var IC={
+sun:'<svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#FFB300" stroke-width="4" stroke-linecap="round"><path d="M30 4v8M30 48v8M4 30h8M48 30h8M12 12l6 6M42 42l6 6M12 48l6-6M42 18l6-6"/></g><circle cx="30" cy="30" r="13" fill="#FFD23F" stroke="#0F3B47" stroke-width="3"/></svg>',
+cloud:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M16 42a10 10 0 0 1 1-20 13 13 0 0 1 25-2 11 11 0 0 1 3 22z" fill="#fff" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/></svg>',
+rain:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M16 32a9 9 0 0 1 1-18 12 12 0 0 1 23-2 10 10 0 0 1 3 20z" fill="#B6C2DB" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/><g stroke="#2C8BE8" stroke-width="4" stroke-linecap="round"><path d="M20 40l-3 8M31 40l-3 8M42 40l-3 8"/></g></svg>',
+sea:'<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="5" y="22" width="50" height="32" rx="8" fill="#3FA9F5" stroke="#0F3B47" stroke-width="3"/><path d="M10 34q5-6 10 0t10 0 10 0 10 0" fill="none" stroke="#8AD3FF" stroke-width="3" stroke-linecap="round"/><path d="M10 44q5-6 10 0t10 0 10 0 10 0" fill="none" stroke="#8AD3FF" stroke-width="3" stroke-linecap="round"/></svg>',
+vapor:'<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#0F3B47" stroke-width="3.5" stroke-linecap="round"><path d="M16 54q-6-9 0-18t0-18"/><path d="M30 54q-6-9 0-18t0-18"/><path d="M44 54q-6-9 0-18t0-18"/></g><g fill="none" stroke="#8AD3FF" stroke-width="2" stroke-linecap="round"><path d="M16 54q-6-9 0-18t0-18"/><path d="M30 54q-6-9 0-18t0-18"/><path d="M44 54q-6-9 0-18t0-18"/></g></svg>',
+drop:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6C22 20 14 28 14 38a16 16 0 0 0 32 0C46 28 38 20 30 6z" fill="#3FA9F5" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/><path d="M24 40a7 7 0 0 0 6 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+tap:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 24h26a10 10 0 0 1 10 10v2h-8v-2a2 2 0 0 0-2-2H12z" fill="#C3CBE0" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="14" width="14" height="10" rx="3" fill="#FF8FB1" stroke="#0F3B47" stroke-width="3"/><path d="M43 44c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#3FA9F5" stroke="#0F3B47" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+snow:'<svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#3FA9F5" stroke-width="4" stroke-linecap="round"><path d="M30 8v44M11 19l38 22M11 41l38-22"/></g><circle cx="30" cy="30" r="5" fill="#fff" stroke="#0F3B47" stroke-width="2.5"/></svg>',
+plant:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 54V30" stroke="#0F3B47" stroke-width="4" stroke-linecap="round"/><path d="M30 34c-12 0-16-8-16-14 10 0 16 5 16 14zM30 28c0-10 6-16 16-16 0 10-6 16-16 16z" fill="#6FD98B" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/></svg>',
+glass:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M16 12h28l-4 40H20z" fill="#BFE8FF" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/><path d="M18 26h24" stroke="#fff" stroke-width="3"/><path d="M12 36c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6z" fill="#3FA9F5"/></svg>',
+shirt:'<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 10l-12 8 6 8 6-3v26h20V23l6 3 6-8-12-8c-2 4-5 6-10 6s-8-2-10-6z" fill="#FF9E80" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/></svg>'
+};
+function starSvg(on){
+  return '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="star '+(on?'on':'off')+'" points="20,3 25,15 38,15 28,23 32,36 20,28 8,36 12,23 2,15 15,15"/></svg>';
+}
+function starsRow(n){var h="";for(var i=0;i<3;i++)h+=starSvg(i<n);return h;}
+var STAR_ICON=starSvg(true);
+var COIN_ICON='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#FFC107" stroke="#0F3B47" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="#0F3B47" stroke-width="3"/></svg>';
+var LOCK_ICON='<svg class="lock" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="17" width="24" height="18" rx="4" fill="#fff" stroke="#0F3B47" stroke-width="3"/><path d="M13 17v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#0F3B47" stroke-width="3"/><circle cx="20" cy="26" r="2.5" fill="#0F3B47"/></svg>';
+var TROPHY='<svg class="trophy" viewBox="0 0 150 160" aria-hidden="true"><g stroke="#0F3B47" stroke-width="4" stroke-linejoin="round"><path d="M40 20h70v40a35 35 0 0 1-70 0z" fill="#FFC107"/><path d="M40 30H18c0 28 10 40 28 44M110 30h22c0 28-10 40-28 44" fill="none"/><rect x="62" y="96" width="26" height="22" fill="#FFA94D"/><rect x="42" y="118" width="66" height="22" rx="6" fill="#FFD23F"/></g><path d="M75 28c-8 12-14 18-14 26a14 14 0 0 0 28 0c0-8-6-14-14-26z" fill="#3FA9F5" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+function mascot(cls,mood){
+  return '<svg class="mascot '+(cls||'')+'" data-m="'+(mood||'idle')+'" viewBox="0 0 100 124" aria-hidden="true" focusable="false">'+
+  '<path class="body" d="M50 4C38 26 10 46 10 78a40 40 0 0 0 80 0C90 46 62 26 50 4z"/>'+
+  '<path class="shine" d="M28 76a22 22 0 0 1 8-18c-4 8-3 16 0 22z"/>'+
+  '<circle class="cheek" cx="27" cy="88" r="7"/><circle class="cheek" cx="73" cy="88" r="7"/>'+
+  '<g class="eyes-open"><ellipse class="eye" cx="38" cy="78" rx="6" ry="8"/><ellipse class="eye" cx="62" cy="78" rx="6" ry="8"/><circle cx="40" cy="75" r="2.4" fill="#fff"/><circle cx="64" cy="75" r="2.4" fill="#fff"/></g>'+
+  '<g class="eyes-happy"><path class="line" d="M31 80 Q38 70 45 80"/><path class="line" d="M55 80 Q62 70 69 80"/></g>'+
+  '<path class="line m-idle" d="M42 98 Q50 106 58 98"/>'+
+  '<g class="m-happy"><path class="mouth-open" d="M37 94 Q50 118 63 94 Z"/><path class="tongue" d="M43 107 Q50 101 57 107 Q50 113 43 107Z"/></g>'+
+  '<path class="line m-oops" d="M42 106 Q50 96 58 106"/></svg>';
+}
+function confetti(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var box=document.getElementById("conf"),cols=["#FFC83D","#FF7A59","#3CCB7F","#27BDD0","#B7A4FF","#FF8FB1"],h="";
+  for(var i=0;i<28;i++){
+    h+='<i style="background:'+cols[i%cols.length]+';--dx:'+Math.round((Math.random()-.5)*340)+'px;--r:'+Math.round((Math.random()-.5)*900)+'deg;animation-delay:'+(Math.random()*.2).toFixed(2)+'s"></i>';
+  }
+  box.innerHTML=h;
+  setTimeout(function(){box.innerHTML="";},1900);
+}
+
+/* ---------- داده‌ی مرحله‌ها ---------- */
+function mc(q,ic,r,w1,w2,w3,why){
+  var o=[r,w1,w2];if(w3)o.push(w3);
+  return {q:q,ic:ic,o:o,a:0,sh:true,why:why};
+}
+function tf(q,ic,t,why){return {q:q,ic:ic,o:["صحیح","غلط"],a:t?0:1,sh:false,why:why};}
+function hc(q,ic,heat,why){return {q:q,ic:ic,o:["گرما","سرما"],a:heat?0:1,sh:false,why:why,sort:true};}
+
+var ORDER=[
+ {id:"1",t:"آب رودها پشت سد جمع می‌شود",ic:"sea",d:"سد یا استخر بزرگ آب را نگه می‌دارد."},
+ {id:"2",t:"آب به تصفیه‌خانه منتقل می‌شود",ic:"drop",d:"تصفیه‌خانه آب را پاک می‌کند."},
+ {id:"3",t:"گل و لای آب گرفته می‌شود",ic:"glass",d:"آب زلال‌تر می‌شود."},
+ {id:"4",t:"مواد میکروب‌کش به آب اضافه می‌شود",ic:"drop",d:"میکروب‌ها از بین می‌روند."},
+ {id:"5",t:"آب سالم با لوله به شهرها و روستاها می‌رود",ic:"tap",d:"لوله‌ها آب را به خانه‌ها می‌رسانند."},
+ {id:"6",t:"آب از شیر خانه می‌آید و قابل آشامیدن است",ic:"tap",d:"آب پاک و سالم به دست ما می‌رسد."}
+];
+
+var PICQ=[
+ {q:"روی تصویر بزن: برف کجا آب می‌شود و جوی‌های کوچک را می‌سازد؟",k:"mtn",why:"آب برف‌های کوهستان که ذوب شود، جوی‌های کوچک را می‌سازد."},
+ {q:"روی تصویر بزن: رود بزرگ کجاست؟",k:"river",why:"جوی‌ها و نهرها به هم می‌رسند و رود بزرگ را می‌سازند."},
+ {q:"روی تصویر بزن: رود در آخر به کجا می‌رسد؟",k:"sea",why:"رودها آب را به دریا می‌رسانند."},
+ {q:"روی تصویر بزن: آب‌های زیرزمینی از چه بارشی درست می‌شوند؟",k:"rain",why:"مقداری از آب باران و برف در زمین فرو می‌رود و آب زیرزمینی می‌سازد."},
+ {q:"روی تصویر بزن: باران و برف از کجا می‌بارد؟",k:"cloud",why:"باران و برف از ابر می‌بارد."},
+ {q:"روی تصویر بزن: چه چیزی برف بالای کوه را آب می‌کند؟",k:"sun",why:"گرمای خورشید برف را آب می‌کند و آب به جوی و رود می‌رسد."}
+];
+
+var LEVELS=[
+{t:"صحیح یا غلط؟",s:"جمله را بخوان و درست یا غلط بودنش را بگو",c:"var(--c1)",type:"quiz",kind:"tf",qs:[
+ tf("آب در همه‌ی خاک‌ها به یک اندازه فرو می‌رود.","drop",false,"جنس خاک در زمین‌های مختلف فرق می‌کند، پس آب به یک اندازه فرو نمی‌رود."),
+ tf("آب در ماسه‌ی نرم بیشتر فرو می‌رود.","plant",true,"آب بیشتر در خاک نرم و ماسه‌ای فرو می‌رود."),
+ tf("آب‌های زیرزمینی از آب باران و برفی که در زمین فرو می‌رود درست می‌شوند.","rain",true,"وقتی آب به سنگ‌ها و خاک رس برسد، همان‌جا جمع می‌شود و آب زیرزمینی می‌سازد."),
+ tf("هرقدر بخواهیم می‌توانیم از آب‌های زیرزمینی استفاده کنیم.","tap",false,"استفاده‌ی بیش از اندازه باعث خشک شدن چاه‌ها یا کم شدن آب آن‌ها می‌شود."),
+ tf("آب بعضی چاه‌ها به دلیل نزدیکی به فاضلاب آلوده می‌شود.","glass",true,"فاضلاب آب زیرزمینی و چاه را آلوده می‌کند."),
+ tf("نفت و کودهای شیمیایی آب‌های زیرزمینی را آلوده می‌کنند.","drop",true,"ورود نفت و کودهای شیمیایی به آب، آن را آلوده می‌کند."),
+ tf("رود از آب باران و ذوب شدن برف به وجود می‌آید.","snow",true,"آب باران و برف ذوب‌شده در سرازیری‌ها به راه می‌افتد و رود را می‌سازد."),
+ tf("اول رود بزرگ درست می‌شود و بعد جوی‌های کوچک.","sea",false,"ابتدا جوی‌های کوچک و سپس رود به وجود می‌آید."),
+ tf("روی رودها سد می‌بندند تا آب‌ها را در یک جا جمع کنند.","sea",true,"آب پشت سد جمع می‌شود و برای تصفیه‌خانه آماده است."),
+ tf("آب رودخانه را بدون تصفیه هم می‌توان آشامید.","glass",false,"آب باید در تصفیه‌خانه پاک و ضدعفونی شود.")
+]},
+{t:"از رود تا شیر آب",s:"شش مرحله‌ی رسیدن آب به خانه‌ها را به ترتیب بچین",c:"var(--c2)",type:"order"},
+{t:"جاهای خالی را پر کن",s:"جمله را با گزینه‌ی درست کامل کن",c:"var(--c3)",type:"quiz",kind:"mc",qs:[
+ mc("وقتی آب هنگام فرو رفتن در زمین به ...... یا ...... برسد، همان‌جا جمع می‌شود.","drop","سنگ‌ها، خاک رس","ماسه، شن",null,null,"سنگ و خاک رس آب را از خود رد نمی‌کنند، پس آب همان‌جا جمع می‌شود."),
+ mc("رود بزرگ از به هم پیوستن ...... و ...... به وجود می‌آید.","sea","نهرها، جوی‌های کوچک","چاه‌ها، قنات‌ها",null,null,"ابتدا جوی‌های کوچک و بعد با به هم رسیدن آن‌ها رود بزرگ به وجود می‌آید."),
+ mc("آب رودها را در پشت سد یا ...... بزرگ جمع می‌کنند.","sea","استخرهای","چاه‌های","ابرهای",null,"آب پشت سد یا استخرهای بزرگ جمع می‌شود و بعد به تصفیه‌خانه می‌رود."),
+ mc("آبی که ضدعفونی شده باشد، بدون ...... و بی‌رنگ است.","glass","بو و مزه","گل و لای","نمک و شکر",null,"آب قابل آشامیدن بدون بو، بدون مزه و بی‌رنگ است."),
+ mc("جنس ...... در زمین‌های مختلف فرق می‌کند، برای همین آب به یک اندازه فرو نمی‌رود.","plant","خاک","باران","ابر",null,"هر خاک آب را به اندازه‌ی خودش در خود فرو می‌برد."),
+ mc("آبی که از باران و برف در زمین فرو می‌رود و به سنگ و خاک رس می‌رسد، ...... نامیده می‌شود.","drop","آب زیرزمینی","آب دریا","آب شیرین‌کن",null,"به این آب‌ها آب‌های زیرزمینی می‌گویند.")
+]},
+{t:"با دقت به تصویر نگاه کن",s:"روی قسمت درست تصویر بزن",c:"var(--c4)",type:"pic"},
+{t:"استاد آب",s:"سؤال‌های سخت با چهار گزینه برای قهرمان‌ها",c:"var(--c5)",type:"quiz",kind:"mc",qs:[
+ mc("چرا آب در همه‌جای زمین به یک اندازه فرو نمی‌رود؟","plant","چون جنس خاک در زمین‌های مختلف فرق می‌کند","چون باران همه‌جا یکسان می‌بارد","چون همه‌ی زمین‌ها از سنگ هستند","چون آب خودش جای فرو رفتن را انتخاب می‌کند","ماسه‌ی نرم آب را بیشتر فرو می‌برد، اما سنگ و خاک رس آب را عبور نمی‌دهند."),
+ mc("آب در کدام خاک بیشتر فرو می‌رود؟","plant","ماسه‌ی نرم","خاک رس","سنگ سخت","آسفالت جاده","آب در خاک نرم و ماسه‌ای بیشتر فرو می‌رود."),
+ mc("چرا نباید بیش از اندازه از آب‌های زیرزمینی استفاده کرد؟","tap","چون چاه‌ها خشک می‌شوند یا آب آن‌ها کم می‌شود","چون آب زیرزمینی شور است","چون باران بیشتری می‌بارد","چون آب را گرم می‌کند","آب زیرزمینی کم‌کم ذخیره شده است و با برداشت زیاد تمام می‌شود."),
+ mc("دلیل آلوده شدن آب بعضی چاه‌ها چیست؟","glass","نزدیکی چاه به فاضلاب","نزدیکی چاه به ابر","بارش برف","داشتن آب زیاد","فاضلاب به زمین نفوذ می‌کند و آب چاه را آلوده می‌کند."),
+ mc("رود چگونه به وجود می‌آید؟","snow","از آب باران و ذوب شدن برف که به راه می‌افتد","از جمع شدن همه‌ی چاه‌ها","از آب لوله‌کشی شهر","از ابرهایی که روی زمین می‌نشینند","ابتدا جوی‌های کوچک ساخته می‌شوند و بعد با هم رود را می‌سازند."),
+ mc("آب لوله‌کشی خانه‌ها چگونه تهیه و قابل آشامیدن می‌شود؟","tap","آب رودها را پشت سد جمع و در تصفیه‌خانه پاک می‌کنند","آب دریا را مستقیم با لوله می‌آورند","آب باران را در حیاط جمع می‌کنند","آب را فقط گرم می‌کنند","بعد از تصفیه، آب سالم و پاکیزه با لوله به شهرها و روستاها فرستاده می‌شود."),
+ mc("در تصفیه‌خانه چه کارهایی انجام می‌شود؟","drop","گل و لای آب گرفته می‌شود و مواد میکروب‌کش اضافه می‌شود","به آب نمک و شکر اضافه می‌کنند","آب را رنگی می‌کنند","آب را یخ می‌زنند","این دو کار آب را برای آشامیدن سالم می‌کنند."),
+ mc("چه نوع آبی قابل آشامیدن است؟","glass","آبی که ضدعفونی شده و بی‌بو، بی‌مزه و بی‌رنگ است","آب گل‌آلود رودخانه","آب شور دریا","هر آبی که سرد باشد","آب آشامیدنی باید ضدعفونی شده و پاک باشد."),
+ mc("چرا روی آب رودها سد می‌بندند؟","sea","تا بتوانند آب‌ها را در یک جا جمع کنند","تا رود خشک شود","تا باران بیشتر ببارد","تا ماهی‌ها زیاد شوند","آب پشت سد جمع می‌شود و برای شهرها و کشاورزی استفاده می‌شود."),
+ mc("کدام یک از استفاده‌های آب چشمه و قنات نیست؟","plant","ساختن ابر در آسمان","آبیاری زمین‌های کشاورزی","تأمین آب دام‌ها","آشامیدن و شست‌وشو","از آب چشمه و قنات برای آبیاری، آب دام‌ها، آشامیدن و شست‌وشو استفاده می‌شود.")
+]}
+];
+
+var GOOD=["آفرین!","عالی بود!","درست گفتی!","ایول!","چه باهوش!"];
+var OOPS=["اشکال نداره!","دفعه‌ی بعد درست می‌گی!","نگران نباش، ادامه بده!"];
+var ASK=["فکر کن و انتخاب کن.","تو می‌تونی!","آماده‌ای؟ بزن بریم!"];
+var AR=["الف","ب","ج","د"];
+
+var S;
+function reset(){S={name:"",pick:"",best:[null,null,null,null,null],li:0,qi:0,right:0,streak:0,qs:[],hist:[],answered:false,tok:0};}
+reset();
+function totals(){var st=0,co=0;S.best.forEach(function(b){if(b){st+=b.stars;co+=b.coins;}});return {stars:st,coins:co};}
+function allDone(){return S.best.every(function(b){return b!==null;});}
+function top(){window.scrollTo(0,0);var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}}
+function go(fn){S.tok++;fn();}
+function say(t,mood){
+  var b=document.getElementById("bub");if(b)b.textContent=t;
+  var m=app.querySelector(".mascot");
+  if(m){m.setAttribute("data-m",mood||"idle");m.style.animation="none";void m.getBoundingClientRect();m.style.animation="";}
+}
+
+/* ---------- صحنه‌ی چرخه‌ی آب ---------- */
+function sceneSvg(o){
+  o=o||{};
+  var vap="";
+  [48,98,148,198].forEach(function(x){
+    vap+='<path class="vap" d="M'+x+' 206q-9 -18 0 -36t0 -36t0 -36"/>';
+  });
+  var rain="";
+  [92,108,124,140,156,172,188].forEach(function(x,i){
+    rain+='<line x1="'+x+'" y1="'+(112+(i%3)*6)+'" x2="'+(x-4)+'" y2="'+(124+(i%3)*6)+'"/>';
+  });
+  var rays="";
+  for(var a=0;a<8;a++){
+    var r=a*45*Math.PI/180;
+    rays+='<line x1="'+(335+Math.cos(r)*32).toFixed(1)+'" y1="'+(52+Math.sin(r)*32).toFixed(1)+'" x2="'+(335+Math.cos(r)*44).toFixed(1)+'" y2="'+(52+Math.sin(r)*44).toFixed(1)+'"/>';
+  }
+  var hot="";
+  if(o.hot){
+    hot='<g id="hots">'+
+     '<circle class="hs" data-k="sun" tabindex="0" role="button" aria-label="خورشید" cx="335" cy="52" r="42"/>'+
+     '<rect class="hs" data-k="sea" tabindex="0" role="button" aria-label="دریا" x="0" y="206" width="266" height="94"/>'+
+     '<rect class="hs" data-k="cloud" tabindex="0" role="button" aria-label="ابر" x="84" y="40" width="112" height="64"/>'+
+     '<rect class="hs" data-k="rain" tabindex="0" role="button" aria-label="بارش" x="84" y="106" width="116" height="96"/>'+
+     '<polygon class="hs" data-k="mtn" tabindex="0" role="button" aria-label="کوه" points="228,222 300,112 340,166 368,136 400,180 400,222"/>'+
+     '<path class="hs line" data-k="river" tabindex="0" role="button" aria-label="رودخانه" d="M298 140C284 170 300 192 266 224"/>'+
+     '</g>';
+  }
+  var st=o.style?' style="'+o.style+'"':'';
+  return '<svg class="scene'+(o.nolabels?' nolabels':'')+'" id="sc" viewBox="0 0 400 300" role="img" aria-label="تصویر چرخه‌ی آب: خورشید، دریا، کوه، رودخانه و ابر"'+st+'>'+
+  '<defs><g id="cl"><circle cx="-30" cy="10" r="19"/><circle cx="0" cy="-4" r="26"/><circle cx="32" cy="8" r="21"/><rect x="-48" y="8" width="98" height="24" rx="12"/></g></defs>'+
+  '<rect class="sky" width="400" height="300"/>'+
+  '<circle class="sunglow" cx="335" cy="52" r="52"/>'+
+  '<g class="rays">'+rays+'</g>'+
+  '<g class="sun"><circle class="sunc" cx="335" cy="52" r="26"/><circle class="f" cx="327" cy="48" r="2.5"/><circle class="f" cx="343" cy="48" r="2.5"/><path class="f" d="M326 58q9 9 18 0" fill="none"/></g>'+
+  '<path class="sunheat" d="M300 104q-8 10 0 20M318 108q-8 10 0 20"/>'+
+  '<polygon class="mtn" points="228,222 300,112 340,166 368,136 400,180 400,222"/>'+
+  '<polygon class="snowcap" points="300,112 285,136 296,131 304,141 313,131 323,137"/>'+
+  '<path class="grass" d="M255 222Q310 198 400 210V300H255Z"/>'+
+  '<rect class="trunk" x="357" y="196" width="8" height="22"/><circle class="leaf" cx="361" cy="188" r="15"/>'+
+  '<rect class="sea" x="0" y="206" width="266" height="94"/>'+
+  '<path class="wave" d="M14 226q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0"/>'+
+  '<path class="wave" d="M30 256q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0"/>'+
+  '<path class="river" d="M298 140C284 170 300 192 266 224"/>'+
+  vap+
+  '<g transform="translate(140 74)"><g class="cloudg"><use href="#cl" class="cloud light"/><use href="#cl" class="cloud dark"/></g></g>'+
+  '<g class="rain">'+rain+'</g>'+
+  '<text x="335" y="98" text-anchor="middle">خورشید</text>'+
+  '<text x="40" y="288">دریا</text>'+
+  '<text x="318" y="182" text-anchor="middle">کوه</text>'+
+  '<text x="140" y="34" text-anchor="middle">ابر</text>'+
+  hot+'</svg>';
+}
+function setScene(o){
+  var sc=document.getElementById("sc");if(!sc)return;
+  sc.style.setProperty("--h",o.h);sc.style.setProperty("--v",o.v);sc.style.setProperty("--c",o.c);
+  sc.style.setProperty("--g",o.g);sc.style.setProperty("--r",o.r);sc.style.setProperty("--f",o.f);
+  var t=o.t,mer=document.getElementById("mer"),bulb=document.getElementById("bulb"),dg=document.getElementById("deg");
+  var pct=Math.max(6,Math.min(100,(t+2)/42*100));
+  var hue=Math.round(205-Math.max(0,Math.min(1,(t+2)/42))*200);
+  var col="hsl("+hue+",85%,52%)";
+  if(mer){mer.style.height=pct+"%";mer.style.background=col;}
+  if(bulb)bulb.style.background=col;
+  if(dg)dg.textContent=fa(Math.round(t))+"°";
+}
+
+/* ---------- ۱) انتخاب نام ---------- */
+function groundSvg(){return '<svg class="ground" viewBox="0 0 400 300" role="img" aria-label="تصویر آب‌های زیرزمینی: باران، خاک، چاه و لایه‌ی سنگ و خاک رس" style="display:block;width:100%;height:auto"><rect width="400" height="300" fill="#CDEEFF"/><circle cx="352" cy="30" r="17" fill="#FFC83D"/><g transform="translate(112 34)" fill="#B9C7D6"><circle cx="-20" cy="6" r="14"/><circle cx="0" cy="-3" r="19"/><circle cx="21" cy="5" r="15"/><rect x="-34" y="6" width="68" height="14" rx="7"/></g><g stroke="#3FA9F5" stroke-width="3" stroke-linecap="round"><line x1="88" y1="62" x2="85" y2="72"/><line x1="104" y1="64" x2="101" y2="74"/><line x1="120" y1="62" x2="117" y2="72"/><line x1="136" y1="64" x2="133" y2="74"/></g><rect y="92" width="400" height="64" fill="#E9CB92"/><circle cx="20" cy="110" r="2.2" fill="#C9A263"/><circle cx="55" cy="125" r="2.2" fill="#C9A263"/><circle cx="90" cy="108" r="2.2" fill="#C9A263"/><circle cx="140" cy="130" r="2.2" fill="#C9A263"/><circle cx="180" cy="112" r="2.2" fill="#C9A263"/><circle cx="230" cy="122" r="2.2" fill="#C9A263"/><circle cx="262" cy="108" r="2.2" fill="#C9A263"/><circle cx="340" cy="128" r="2.2" fill="#C9A263"/><circle cx="375" cy="112" r="2.2" fill="#C9A263"/><circle cx="120" cy="146" r="2.2" fill="#C9A263"/><circle cx="215" cy="144" r="2.2" fill="#C9A263"/><circle cx="335" cy="146" r="2.2" fill="#C9A263"/><path d="M0 156Q25 148 50 156T100 156T150 156T200 156T250 156T300 156T350 156T400 156V208H0Z" fill="#3FA9F5" opacity=".7"/><circle cx="25" cy="172" r="2.2" fill="#C9A263"/><circle cx="70" cy="190" r="2.2" fill="#C9A263"/><circle cx="110" cy="176" r="2.2" fill="#C9A263"/><circle cx="150" cy="196" r="2.2" fill="#C9A263"/><circle cx="190" cy="172" r="2.2" fill="#C9A263"/><circle cx="236" cy="194" r="2.2" fill="#C9A263"/><circle cx="262" cy="176" r="2.2" fill="#C9A263"/><circle cx="345" cy="190" r="2.2" fill="#C9A263"/><circle cx="378" cy="172" r="2.2" fill="#C9A263"/><rect y="208" width="400" height="22" fill="#B9795B"/><rect y="230" width="400" height="70" fill="#8B7A6E"/><ellipse cx="40" cy="262" rx="26" ry="14" fill="#6F6056"/><ellipse cx="120" cy="276" rx="30" ry="15" fill="#A59486"/><ellipse cx="225" cy="268" rx="28" ry="13" fill="#6F6056"/><ellipse cx="318" cy="276" rx="34" ry="15" fill="#A59486"/><ellipse cx="375" cy="255" rx="20" ry="12" fill="#6F6056"/><rect y="86" width="400" height="10" rx="4" fill="#7ED47E"/><g stroke="#2B86D6" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"><line x1="90" y1="80" x2="90" y2="150"/><line x1="112" y1="80" x2="112" y2="150"/><line x1="134" y1="80" x2="134" y2="150"/></g><path d="M90 160l-5-6h10z M112 160l-5-6h10z M134 160l-5-6h10z" fill="#2B86D6"/><rect x="40" y="60" width="9" height="32" fill="#8B5E3C"/><circle cx="44" cy="48" r="21" fill="#3CCB7F"/><path d="M44 94q-12 18-24 36M44 94q10 22 22 40" stroke="#8B5E3C" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="292" y="92" width="16" height="90" fill="#5A4B42"/><rect x="293" y="152" width="14" height="30" fill="#3FA9F5"/><rect x="284" y="68" width="32" height="20" rx="4" fill="#A59486" stroke="#0F3B47" stroke-width="3"/><path d="M288 68V54M312 68V54" stroke="#0F3B47" stroke-width="3"/><path d="M278 56L300 38L322 56Z" fill="#FF7A59" stroke="#0F3B47" stroke-width="3" stroke-linejoin="round"/><text x="178" y="52" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">باران و برف</text><text x="200" y="128" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">خاک و ماسه</text><text x="200" y="188" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">آب زیرزمینی</text><text x="200" y="224" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">خاک رس</text><text x="200" y="258" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">سنگ</text><text x="300" y="28" style="font:800 13px var(--font-body),Tahoma,sans-serif;fill:#0F3B47;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" text-anchor="middle">چاه</text></svg>';}
+function viewName(){
+  app.innerHTML=
+   '<h1 class="title" data-focus style="margin-top:6px">کاوشگران <span class="hl">آب</span></h1>'+
+   '<p class="sub">علوم سوم، درس ششم: زندگی ما و آب</p>'+
+   '<div class="hero">'+groundSvg()+'</div>'+
+   '<div class="mrow" style="margin-top:14px">'+mascot("","idle")+'<div class="bubble" id="bub">سلام! من «قطره» هستم. تو اسمت چیه؟</div></div>'+
+   '<section class="card"><h2 class="h2">اسم خودت را انتخاب کن</h2>'+
+   '<label class="sr" for="find">جست‌وجوی نام</label>'+
+   '<input class="search" id="find" type="search" placeholder="جست‌وجوی اسم…" autocomplete="off">'+
+   '<div class="names" id="names" role="group" aria-label="فهرست دانش‌آموزان"></div>'+
+   '<p class="none" id="none" hidden>اسمی پیدا نشد.</p></section>'+
+   '<div class="dock"><button class="btn" id="go" disabled>اول اسمت را انتخاب کن</button></div>';
+  drawNames("");
+  var find=document.getElementById("find");
+  find.addEventListener("input",function(){drawNames(find.value);});
+  document.getElementById("names").addEventListener("click",function(e){
+    var b=e.target.closest(".name");if(!b)return;
+    S.pick=b.getAttribute("data-n");
+    var all=this.querySelectorAll(".name");
+    for(var i=0;i<all.length;i++)all[i].setAttribute("aria-pressed",all[i]===b?"true":"false");
+    syncGo();
+  });
+  document.getElementById("go").addEventListener("click",function(){if(!S.pick)return;S.name=S.pick;go(viewMap);});
+  syncGo();
+}
+function syncGo(){
+  var b=document.getElementById("go");if(!b)return;
+  b.disabled=!S.pick;
+  b.textContent=S.pick?("بزن بریم، "+S.pick+"!"):"اول اسمت را انتخاب کن";
+}
+function drawNames(f){
+  var k=norm(f),h="",n=0;
+  NAMES.forEach(function(nm){
+    if(k&&norm(nm).indexOf(k)<0)return;
+    n++;
+    h+='<button class="name" data-n="'+nm+'" aria-pressed="'+(S.pick===nm)+'">'+nm+'</button>';
+  });
+  document.getElementById("names").innerHTML=h;
+  document.getElementById("none").hidden=n>0;
+}
+
+/* ---------- ۲) مسیر مرحله‌ها ---------- */
+function viewMap(){
+  var t=totals(),nodes="";
+  LEVELS.forEach(function(L,i){
+    var unlocked=i===0||S.best[i-1]!==null,b=S.best[i];
+    nodes+='<button class="node" data-l="'+i+'"'+(unlocked?'':' disabled aria-disabled="true"')+'>'+
+      '<span class="dot" style="background:'+L.c+'">'+(unlocked?fa(i+1):LOCK_ICON)+'</span>'+
+      '<span class="tx"><span class="lt">'+L.t+'</span><span class="ls">'+(unlocked?L.s:'اول مرحله‌ی قبلی را تمام کن')+'</span>'+
+      (b?'<span class="stars">'+starsRow(b.stars)+'</span>':'')+'</span></button>';
+  });
+  var msg=allDone()?"همه‌ی مرحله‌ها تمام شد! جام قهرمانی مال توست.":(t.stars?"عالی پیش می‌روی! مرحله‌ی بعد را انتخاب کن.":"بیا با هم درباره‌ی آب یاد بگیریم!");
+  app.innerHTML=
+   '<div class="chips"><span class="chip">'+S.name+'</span><span class="chip">'+STAR_ICON+fa(t.stars)+' از '+fa(LEVELS.length*3)+'</span><span class="chip">'+COIN_ICON+fa(t.coins)+'</span></div>'+
+   '<div class="mrow">'+mascot("","idle")+'<div class="bubble" id="bub">'+msg+'</div></div>'+
+   '<h1 class="h2" data-focus style="margin-top:14px">مسیر ماجراجویی</h1>'+
+   '<div class="path" id="lvls">'+nodes+'</div>'+
+   (allDone()?'<div class="dock"><button class="btn sun" id="cup">دریافت جام قهرمانی</button></div>':'');
+  document.getElementById("lvls").addEventListener("click",function(e){
+    var b=e.target.closest(".node");if(!b||b.disabled)return;
+    startLevel(+b.getAttribute("data-l"));
+  });
+  var cup=document.getElementById("cup");if(cup)cup.addEventListener("click",function(){go(viewCup);});
+  top();
+}
+function startLevel(li){
+  S.tok++;S.li=li;
+  var L=LEVELS[li];
+  if(L.type==="sim")viewSim();else if(L.type==="order")viewOrder();else if(L.type==="pic")viewPic();else startQuiz();
+}
+
+/* ---------- مرحله ۱: شبیه‌ساز (بدون تغییر در روش بازی) ---------- */
+var STEPS=[
+ {n:"۱. تبخیر",txt:"خورشید آب دریا را گرم می‌کند. آب گرم‌شده به بخار آب تبدیل می‌شود و بالا می‌رود. گرمای خورشید را زیاد کن و بخار را ببین!",lab:"گرمای خورشید",lo:"کم",hi:"زیاد"},
+ {n:"۲. ابر شدن",txt:"بالا در آسمان هوا سرد است. بخار آب سرد می‌شود و به قطره‌های بسیار ریز تبدیل می‌شود. این قطره‌ها کنار هم ابر می‌سازند. هوا را سرد کن!",lab:"سردی هوا",lo:"کم",hi:"زیاد"},
+ {n:"۳. بارش",txt:"قطره‌های ابر به هم می‌چسبند، سنگین می‌شوند و پایین می‌افتند. این همان باران است. اگر هوا خیلی سرد باشد، برف یا تگرگ می‌بارد."},
+ {n:"۴. جمع شدن آب",txt:"آب باران به رودخانه و دریا می‌رسد و بخشی هم به زیر زمین می‌رود. دوباره خورشید آن را گرم می‌کند و چرخه از اول شروع می‌شود!"}
+];
+function viewSim(){
+  var tok=++S.tok,P=0,val=0,okP=false;
+  app.innerHTML=
+   '<div class="topbar"><span class="lvname">باران بساز</span><button class="back" id="back">مسیر</button></div>'+
+   '<div class="steps" id="steps" role="img" aria-label="مرحله‌های چرخه‌ی آب"><i></i><i></i><i></i><i></i></div>'+
+   '<div class="scenebox">'+sceneSvg()+
+   '<div class="thermo" aria-label="دماسنج"><div class="tube"><i id="mer"></i></div><div class="bulb" id="bulb"></div><span class="deg" id="deg"></span></div></div>'+
+   '<div class="mrow" style="margin-top:14px">'+mascot("","idle")+'<div class="bubble" id="bub"></div></div>'+
+   '<section class="card"><span class="stagepill" id="pill" data-focus></span><p class="simtxt" id="txt"></p><div id="ctl"></div></section>'+
+   '<div class="dock"><button class="btn" id="next" disabled></button></div>';
+  document.getElementById("back").addEventListener("click",function(){go(viewMap);});
+  var next=document.getElementById("next");
+  function paint(){
+    var o;
+    if(P===0)o={t:15+val*25,h:val,v:val,c:0,g:0,r:0,f:0};
+    else if(P===1)o={t:40-val*38,h:Math.max(0,.5-val*.5),v:1-val*.9,c:val,g:0,r:0,f:0};
+    else if(P===2)o={t:2,h:0,v:.1,c:1,g:1,r:S.rainOn?1:0,f:0};
+    else o={t:S.flowOn?18:3,h:S.flowOn?.7:0,v:S.flowOn?.7:0,c:S.flowOn?.3:.5,g:S.flowOn?0:.4,r:0,f:S.flowOn?1:0.2};
+    setScene(o);
+  }
+  function stepsUi(){
+    var is=document.getElementById("steps").children;
+    for(var i=0;i<4;i++)is[i].className=i<P?"done":(i===P?"cur":"");
+  }
+  function phase(p){
+    P=p;val=0;okP=false;S.rainOn=false;S.flowOn=false;
+    var st=STEPS[p];
+    document.getElementById("pill").textContent=st.n;
+    document.getElementById("txt").textContent=st.txt;
+    var ctl=document.getElementById("ctl");
+    if(p<2){
+      ctl.innerHTML='<div class="slidebox"><label for="rg"><span>'+st.lab+'</span></label>'+
+       '<div class="rangewrap"><input type="range" id="rg" min="0" max="100" value="0" class="'+(p===1?"cold":"")+'"></div>'+
+       '<div class="scale" dir="ltr"><span>'+st.lo+'</span><span>'+st.hi+'</span></div></div>';
+      next.disabled=true;next.textContent=p===0?"اول گرما را زیاد کن":"اول هوا را سرد کن";
+      document.getElementById("rg").addEventListener("input",function(){
+        val=this.value/100;
+        if(!okP&&val>=0.8){
+          okP=true;next.disabled=false;next.textContent="ادامه";
+          say(p===0?"بخار آب بالا رفت! آفرین!":"ابر ساخته شد! چه قشنگ!","happy");
+          confetti();
+        }
+        paint();
+      });
+      say(p===0?"خورشید رو گرم کن تا آب بخار بشه!":"حالا هوا رو سرد کن!","idle");
+    }else if(p===2){
+      ctl.innerHTML='<button class="btn sky" id="act" style="margin-top:14px">ابر سنگین شد، بباران!</button>';
+      next.disabled=true;next.textContent="اول باران را بباران";
+      document.getElementById("act").addEventListener("click",function(){
+        this.disabled=true;S.rainOn=true;paint();say("بارون اومد! آب پایین میاد!","happy");
+        setTimeout(function(){
+          if(S.tok!==tok)return;
+          S.rainOn=false;okP=true;paint();next.disabled=false;next.textContent="ادامه";
+        },3500);
+      });
+      say("ابر پر از قطره شده. بزن ببارد!","idle");
+    }else{
+      ctl.innerHTML='<button class="btn sky" id="act" style="margin-top:14px">آب را جمع کن</button>';
+      next.disabled=true;next.textContent="اول آب را جمع کن";
+      document.getElementById("act").addEventListener("click",function(){
+        this.disabled=true;S.flowOn=true;paint();say("آب به رودخانه و دریا رسید!","happy");
+        setTimeout(function(){
+          if(S.tok!==tok)return;
+          okP=true;next.disabled=false;next.textContent="پایان مرحله";confetti();
+        },2200);
+      });
+      say("آب باران رو به دریا برسون!","idle");
+    }
+    stepsUi();paint();top();
+  }
+  next.addEventListener("click",function(){
+    if(!okP)return;
+    if(P<3)phase(P+1);else finishLevel(3,"چرخه‌ی آب را کامل ساختی!");
+  });
+  phase(0);
+}
+
+/* ---------- مرحله ۲: شش مرحله را بچین ---------- */
+function viewOrder(){
+  S.tok++;
+  var pos=0,miss=0,combo=0,pool=shuffle(ORDER),slots="",cards="";
+  ORDER.forEach(function(_,i){slots+='<div class="slot" id="s'+i+'"><span class="bn">'+fa(i+1)+'</span><span class="st">جای مرحله‌ی '+fa(i+1)+'</span></div>';});
+  pool.forEach(function(p){cards+='<button class="pc" data-id="'+p.id+'">'+IC[p.ic]+'<span>'+p.t+'</span></button>';});
+  app.innerHTML=
+   '<div class="topbar"><span class="lvname">از رود تا شیر آب</span><button class="back" id="back">مسیر</button></div>'+
+   '<div class="mrow">'+mascot("","idle")+'<div class="bubble" id="bub">اول کدام اتفاق می‌افتد؟ کارت‌ها را به ترتیب بزن.</div></div>'+
+   '<section class="card"><h1 class="h2" data-focus>مسیر آب تا شیر خانه</h1><p class="sub" id="cmb">کارت مرحله‌ی ۱ را پیدا کن</p><div class="slots" id="slots">'+slots+'</div></section>'+
+   '<div class="pool" id="pool">'+cards+'</div>'+
+   '<div class="dock" id="dock" hidden><button class="btn sun" id="fin">پایان مرحله</button></div>';
+  document.getElementById("back").addEventListener("click",function(){go(viewMap);});
+  document.getElementById("pool").addEventListener("click",function(e){
+    var b=e.target.closest(".pc");if(!b||b.disabled)return;
+    var want=ORDER[pos],cmb=document.getElementById("cmb");
+    if(b.getAttribute("data-id")===want.id){
+      var sl=document.getElementById("s"+pos);
+      sl.classList.add("fill");
+      sl.querySelector(".st").innerHTML=want.t;
+      b.disabled=true;pos++;combo++;
+      if(pos<6){
+        say(pick(GOOD)+(combo>=3?" "+fa(combo)+" تا پشت سر هم!":""),"happy");
+        cmb.textContent="کارت مرحله‌ی "+fa(pos+1)+" را پیدا کن";
+      }else{
+        say("همه را درست چیدی! آفرین!","happy");
+        cmb.innerHTML='<span class="combo">مسیر آب کامل شد</span>';
+        document.getElementById("dock").hidden=false;confetti();
+      }
+    }else{
+      miss++;combo=0;say("این مرحله بعدی نیست! دوباره فکر کن.","oops");
+      b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    }
+  });
+  document.getElementById("fin").addEventListener("click",function(){
+    var stars=miss===0?3:(miss<=3?2:1);
+    finishLevel(stars,miss===0?"بدون هیچ اشتباهی چیدی!":fa(miss)+" اشتباه داشتی");
+  });
+  top();
+}
+
+/* ---------- مرحله ۴: روی تصویر بزن ---------- */
+function viewPic(){
+  S.tok++;
+  var qs=shuffle(PICQ),qi=0,right=0,tries=0,done=false;
+  app.innerHTML=
+   '<div class="topbar"><span class="lvname">با دقت به تصویر نگاه کن</span><button class="back" id="back">مسیر</button></div>'+
+   '<div class="dots" id="dots"></div>'+
+   '<div class="mrow">'+mascot("","idle")+'<div class="bubble" id="bub">درست‌ترین جای تصویر را پیدا کن.</div></div>'+
+   '<section class="card"><p class="qno" id="qno"></p><h2 class="q" id="qq" data-focus></h2></section>'+
+   '<div class="scenebox" style="display:block">'+sceneSvg({hot:true,nolabels:true,style:"--h:.7;--v:0;--c:.95;--g:.55;--r:1;--f:1"})+'</div>'+
+   '<div class="dock" id="dock" hidden><div class="fb" id="fb"></div><button class="btn" id="next"></button></div>';
+  document.getElementById("back").addEventListener("click",function(){go(viewMap);});
+  var hist=[];
+  function show(){
+    var q=qs[qi],dots="";
+    for(var i=0;i<qs.length;i++)dots+='<i class="'+(i<qi?(hist[i]?"r":"w"):(i===qi?"cur":""))+'"></i>';
+    document.getElementById("dots").innerHTML=dots;
+    document.getElementById("qno").textContent="سؤال "+fa(qi+1)+" از "+fa(qs.length);
+    document.getElementById("qq").textContent=q.q;
+    document.getElementById("dock").hidden=true;
+    var hs=document.querySelectorAll("#hots .hs");
+    for(var k=0;k<hs.length;k++){hs[k].classList.remove("good");hs[k].classList.remove("miss");}
+    tries=0;done=false;
+    say(pick(ASK),"idle");
+  }
+  function hit(el){
+    if(done||!el||!el.getAttribute)return;
+    var k=el.getAttribute("data-k");if(!k)return;
+    var q=qs[qi];
+    if(k===q.k){
+      done=true;el.classList.add("good");
+      var first=tries===0;hist[qi]=first;if(first)right++;
+      say(first?pick(GOOD):"پیدا کردی!","happy");
+      var fb=document.getElementById("fb");
+      fb.className="fb right";
+      fb.innerHTML='<b>✓ '+(first?'درست بود! ۱۰+ سکه':'درست پیدا کردی')+'</b>'+q.why;
+      var nx=document.getElementById("next");
+      nx.textContent=qi===qs.length-1?"پایان مرحله":"سؤال بعدی";
+      document.getElementById("dock").hidden=false;
+      if(first&&right>=3)confetti();
+    }else{
+      tries++;el.classList.add("miss");
+      setTimeout(function(){el.classList.remove("miss");},700);
+      say("اینجا نیست! دوباره نگاه کن.","oops");
+    }
+  }
+  var sc=document.getElementById("sc");
+  sc.addEventListener("click",function(e){hit(e.target.closest(".hs"));});
+  sc.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(e.target.closest(".hs"));}});
+  document.getElementById("next").addEventListener("click",function(){
+    qi++;
+    if(qi>=qs.length)finishLevel(right===qs.length?3:(right>=4?2:1),fa(right)+" جواب درست از اولین تلاش از "+fa(qs.length),right*10);
+    else{show();top();}
+  });
+  show();top();
+}
+
+/* ---------- مسابقه (گرما/سرما و استاد آب) ---------- */
+function startQuiz(){
+  var L=LEVELS[S.li];
+  S.qi=0;S.right=0;S.streak=0;S.hist=[];
+  S.qs=L.qs.map(function(q){
+    var o=q.o.map(function(t,i){return {t:t,c:i===q.a};});
+    return {q:q.q,ic:q.ic,o:q.sh?shuffle(o):o,why:q.why,sort:!!q.sort};
+  });
+  S.qs=shuffle(S.qs);
+  viewQ();
+}
+function viewQ(){
+  var L=LEVELS[S.li],q=S.qs[S.qi],n=S.qs.length;
+  S.answered=false;
+  var dots="";
+  for(var i=0;i<n;i++){dots+='<i class="'+(i<S.qi?(S.hist[i]?"r":"w"):(i===S.qi?"cur":""))+'"></i>';}
+  var opts,wrapCls;
+  if(q.sort){
+    wrapCls="sortopts";
+    opts=q.o.map(function(o,i){
+      return '<button class="sopt '+(i===0?"hot":"cool")+'" data-i="'+i+'">'+(i===0?IC.sun:IC.snow)+'<span>'+o.t+'</span></button>';
+    }).join("");
+  }else{
+    wrapCls="opts";var two=q.o.length===2;
+    opts=q.o.map(function(o,i){
+      return '<button class="opt" data-i="'+i+'"><span class="bd">'+(two?(i===0?"ص":"غ"):AR[i])+'</span><span>'+o.t+'</span></button>';
+    }).join("");
+  }
+  app.innerHTML=
+   '<div class="topbar"><span class="lvname">'+L.t+'</span><button class="back" id="back">مسیر</button></div>'+
+   '<div class="dots" role="img" aria-label="سؤال '+fa(S.qi+1)+' از '+fa(n)+'">'+dots+'</div>'+
+   '<div class="mrow">'+mascot("","idle")+'<div class="bubble" id="bub">'+pick(ASK)+'</div></div>'+
+   '<section class="card"><p class="qno"><span>سؤال '+fa(S.qi+1)+' از '+fa(n)+'</span>'+(S.streak>=2?'<span class="combo">'+fa(S.streak)+' پشت سر هم</span>':'')+'</p>'+
+   '<div class="qrow"><div class="qic">'+IC[q.ic]+'</div><h2 class="q" data-focus>'+q.q+'</h2></div>'+
+   '<div class="'+wrapCls+'" id="opts">'+opts+'</div></section>'+
+   '<div class="dock" id="dock" hidden><div class="fb" id="fb"></div><button class="btn" id="next"></button></div>';
+  document.getElementById("back").addEventListener("click",function(){go(viewMap);});
+  document.getElementById("opts").addEventListener("click",function(e){
+    var b=e.target.closest(".opt,.sopt");if(!b||S.answered)return;
+    onAnswer(+b.getAttribute("data-i"));
+  });
+  document.getElementById("next").addEventListener("click",function(){
+    S.qi++;
+    if(S.qi>=S.qs.length){
+      var c=S.right,n2=S.qs.length;
+      finishLevel(c===n2?3:(c>=n2*0.75?2:1),fa(c)+" جواب درست از "+fa(n2),c*10);
+    }else viewQ();
+  });
+  top();
+}
+function onAnswer(i){
+  S.answered=true;
+  var q=S.qs[S.qi],ok=q.o[i].c,btns=document.querySelectorAll("#opts button");
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    var bd=btns[k].querySelector(".bd");
+    if(q.o[k].c){btns[k].classList.add("right");if(bd)bd.textContent="✓";}
+    else if(k===i){btns[k].classList.add("wrong");if(bd)bd.textContent="✗";}
+    else btns[k].classList.add("dim");
+  }
+  S.hist[S.qi]=ok;
+  var good="";q.o.forEach(function(o){if(o.c)good=o.t;});
+  if(ok){S.right++;S.streak++;}else S.streak=0;
+  var word=ok?pick(GOOD):pick(OOPS);
+  if(ok&&S.streak>=3)word=fa(S.streak)+" تا پشت سر هم درست! "+word;
+  say(word,ok?"happy":"oops");
+  var fb=document.getElementById("fb");
+  fb.className="fb "+(ok?"right":"wrong");
+  fb.innerHTML=ok?('<b>✓ درست بود! ۱۰+ سکه</b>'+q.why):('<b>✗ جواب درست: '+good+'</b>'+q.why);
+  document.getElementById("next").textContent=(S.qi===S.qs.length-1)?"پایان مرحله":"سؤال بعدی";
+  document.getElementById("dock").hidden=false;
+  if(ok&&S.streak>=3)confetti();
+}
+
+/* ---------- پایان مرحله ---------- */
+function finishLevel(stars,line,coins){
+  var li=S.li,L=LEVELS[li],coin=(coins===undefined)?stars*10:coins;
+  var prev=S.best[li];
+  if(!prev||stars>prev.stars||(stars===prev.stars&&coin>prev.coins))S.best[li]={stars:stars,coins:coin};
+  var msg=stars===3?"فوق‌العاده‌ای! همه را عالی انجام دادی!":(stars===2?"خیلی خوب بود! آفرین!":"مرحله را تمام کردی! دوباره هم می‌توانی امتحان کنی.");
+  var last=li===LEVELS.length-1,actions="";
+  if(allDone())actions+='<button class="btn sun" id="cup">دریافت جام قهرمانی</button>';
+  else if(!last)actions+='<button class="btn" id="nl">مرحله‌ی بعد: '+LEVELS[li+1].t+'</button>';
+  actions+='<button class="btn alt" id="re">دوباره همین مرحله</button><button class="btn alt" id="mp">برگشت به مسیر</button>';
+  app.innerHTML=
+   '<div class="mrow">'+mascot("big","happy")+'<div class="bubble">'+msg+'</div></div>'+
+   '<section class="card center"><h1 class="h2" data-focus>مرحله‌ی «'+L.t+'» تمام شد</h1>'+
+   '<div class="big-stars">'+starSvg(true)+starSvg(stars>=2)+starSvg(stars>=3)+'</div>'+
+   '<p class="score-line">'+line+' · '+fa(coin)+' سکه</p></section>'+
+   '<div class="btns" style="margin-top:18px">'+actions+'</div>';
+  var nl=document.getElementById("nl");if(nl)nl.addEventListener("click",function(){startLevel(li+1);});
+  document.getElementById("re").addEventListener("click",function(){startLevel(li);});
+  document.getElementById("mp").addEventListener("click",function(){go(viewMap);});
+  var cup=document.getElementById("cup");if(cup)cup.addEventListener("click",function(){go(viewCup);});
+  top();
+  if(stars>=2)confetti();
+}
+
+/* ---------- جام ---------- */
+function viewCup(){
+  var t=totals(),rows="";
+  LEVELS.forEach(function(L,i){var b=S.best[i];rows+='<div class="r"><span>'+L.t+'</span><span class="stars">'+starsRow(b?b.stars:0)+'</span></div>';});
+  app.innerHTML=
+   '<section class="card center">'+TROPHY+
+   '<h1 class="title" data-focus style="font-size:clamp(2rem,10vw,3rem)">'+S.name+'</h1>'+
+   '<p class="h2" style="margin-top:6px">قهرمان آب شد!</p>'+
+   '<p class="score-line">'+fa(t.stars)+' ستاره از '+fa(LEVELS.length*3)+' · '+fa(t.coins)+' سکه</p>'+
+   '<div class="rows">'+rows+'</div>'+
+   '<textarea class="copybox" id="cb" readonly hidden aria-label="متن نتیجه برای کپی"></textarea></section>'+
+   '<div class="btns" style="margin-top:18px"><button class="btn" id="cp">کپی نتیجه برای معلم</button>'+
+   '<button class="btn alt" id="mp">برگشت به مسیر</button><button class="btn alt" id="again">شروع دوباره با اسم دیگر</button></div>';
+  var txt="کاوشگران آب (زندگی ما و آب) | "+S.name+" | "+fa(t.stars)+" ستاره از "+fa(LEVELS.length*3)+" | "+fa(t.coins)+" سکه";
+  var cp=document.getElementById("cp");
+  cp.addEventListener("click",function(){
+    var box=document.getElementById("cb");
+    function fallback(){box.hidden=false;box.value=txt;box.focus();box.select();cp.textContent="متن را انتخاب و کپی کن";}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){cp.textContent="کپی شد ✓";},fallback);
+      }else fallback();
+    }catch(e){fallback();}
+  });
+  document.getElementById("mp").addEventListener("click",function(){go(viewMap);});
+  document.getElementById("again").addEventListener("click",function(){reset();viewName();top();});
+  top();confetti();
+}
+
+viewName();
+})();
+</script>
+
+</body></html>
